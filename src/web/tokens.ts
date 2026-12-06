@@ -5,13 +5,13 @@ export const colors = {
   page: '#ffffff',
   surface: '#f4f6f8',
   text: '#1f2933',
-  muted: '#9a9a9a',
-  accent: '#4da3ff',
+  muted: '#56606b',
+  accent: '#0b5cad',
   onAccent: '#ffffff',
-  link: '#4da3ff',
-  border: '#d9dee3',
-  focus: '#4da3ff',
-  success: '#2f9e44',
+  link: '#0b5cad',
+  border: '#7b8794',
+  focus: '#0b5cad',
+  success: '#1d6b30',
 };
 
 export type ColorName = keyof typeof colors;
