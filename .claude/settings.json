@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push *)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Edit(./src/shared/contract.ts)",
+      "Edit(./data/faq/answers.yaml)",
+      "Edit(./data/faq/sources.yaml)",
+      "Edit(./scripts/a11y.ts)",
+      "Edit(./scripts/contrast.ts)",
+      "Edit(./scripts/latency.ts)",
+      "Edit(./vitest.a11y.config.ts)",
+      "Edit(./tests/a11y/a1-names-roles.test.tsx)",
+      "Edit(./tests/a11y/a3-sources.test.tsx)",
+      "Edit(./tests/a11y/a4-announcements.test.tsx)",
+      "Edit(./tests/a11y/a5-report.test.tsx)",
+      "Edit(./tests/a11y/a6-keyboard.test.tsx)",
+      "Edit(./tests/a11y/helpers.tsx)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/task-scope.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}

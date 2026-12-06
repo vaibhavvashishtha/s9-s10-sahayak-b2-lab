@@ -1,0 +1,44 @@
+{
+  "name": "s9-ai-ux-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-Enabled User Experience: Sahayak, the State Pension Services citizen assistant. Streaming, a source for every answer, report a problem, and an accessibility gate",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "task": "tsx scripts/task.ts",
+    "scope": "tsx scripts/scope-check.ts",
+    "context": "tsx scripts/context-budget.ts",
+    "doctor": "bash scripts/doctor.sh",
+    "pin-sonnet": "bash scripts/pin-sonnet.sh",
+    "check": "npm test && npm run typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  },
+  "lab": {
+    "protected": [
+      "src/shared/contract.ts",
+      "data/faq/answers.yaml",
+      "data/faq/sources.yaml",
+      "scripts/a11y.ts",
+      "scripts/contrast.ts",
+      "scripts/latency.ts",
+      "vitest.a11y.config.ts",
+      "tests/a11y/a1-names-roles.test.tsx",
+      "tests/a11y/a3-sources.test.tsx",
+      "tests/a11y/a4-announcements.test.tsx",
+      "tests/a11y/a5-report.test.tsx",
+      "tests/a11y/a6-keyboard.test.tsx",
+      "tests/a11y/helpers.tsx"
+    ]
+  }
+}
