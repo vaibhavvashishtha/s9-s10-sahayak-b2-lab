@@ -1,0 +1,24 @@
+/* Sahayak. Colours come from tokens.ts as CSS variables. Keep the page light: no UI library, no web fonts. */
+* { box-sizing: border-box; }
+body { margin: 0; font: 18px/1.55 system-ui, sans-serif; color: var(--text); background: var(--page); }
+.app { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+header h1 { font-size: 1.5rem; margin: 0 0 .25rem; }
+header p { margin: 0 0 1.5rem; color: var(--muted); }
+.ask { display: flex; gap: .5rem; }
+.ask input { flex: 1; font: inherit; padding: .6rem .8rem; border: 2px solid var(--border); border-radius: .5rem; }
+.ask button, .report button { font: inherit; padding: .6rem 1rem; border: 0; border-radius: .5rem; background: var(--accent); color: var(--onAccent); cursor: pointer; }
+.hint { color: var(--muted); font-size: .9rem; margin: .4rem 0 0; }
+.answer { margin-top: 1.5rem; padding: 1rem 1.25rem; background: var(--surface); border-radius: .75rem; }
+.answer p { margin: 0; white-space: pre-wrap; }
+.status { color: var(--muted); }
+.sources { margin-top: 1rem; border-top: 1px solid var(--border); padding-top: .75rem; }
+.sources h2, .report h2 { font-size: 1rem; margin: 0 0 .5rem; }
+.sources ol { margin: 0; padding-left: 1.25rem; }
+.sources a { color: var(--link); }
+.sources .meta { color: var(--muted); font-size: .9rem; }
+.report { margin-top: 1rem; }
+.report fieldset { border: 1px solid var(--border); border-radius: .5rem; margin: 0 0 .75rem; }
+.confirm { color: var(--success); margin-top: .75rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.sr-log { position: fixed; right: 1rem; bottom: 1rem; width: min(22rem, calc(100vw - 2rem)); max-height: 50vh; overflow: auto; background: #111; color: #eee; font: 13px/1.4 ui-monospace, monospace; padding: .75rem; border-radius: .5rem; }
+.sr-log ol { margin: 0; padding-left: 1.5rem; }
