@@ -1,6 +1,8 @@
-// The answer API. The prototype waits for the whole answer, then sends it in one response.
+// The answer API. POST /api/ask is the prototype: it waits for the whole answer, then sends it in one response.
+// GET /api/ask/stream sends the same answer as Server-Sent Events: the sources first, then the words as the model
+// writes them, then `done`. One-way, plain HTTP, works through proxies: no WebSocket needed.
 import type { FastifyInstance } from 'fastify';
-import { AnswerPayload, AskRequest } from '../shared/contract.js';
+import { AnswerPayload, AskRequest, type StreamEvent } from '../shared/contract.js';
 import type { AnswerLog } from './answer-log.js';
 import type { AnswerModel } from './model/port.js';
 import { sleep, type Profile } from './profile.js';
@@ -27,5 +29,42 @@ export async function registerRoutes(app: FastifyInstance, deps: ServerDeps) {
     deps.answers.add({ answerId: gen.answerId, question: body.data.question, text, sourceIds: gen.sources.map((s) => s.id), at: new Date().toISOString() });
     req.log.info({ answerId: gen.answerId, sources: gen.sources.length }, 'answered');
     return AnswerPayload.parse({ answerId: gen.answerId, text, sources: gen.sources });
+  });
+
+  app.get('/api/ask/stream', async (req, reply) => {
+    const body = AskRequest.safeParse({ question: (req.query as { q?: string }).q ?? '' });
+    reply.hijack(); // we write the response ourselves, event by event
+    reply.raw.writeHead(200, {
+      'content-type': 'text/event-stream; charset=utf-8',
+      'cache-control': 'no-cache, no-transform',
+      connection: 'keep-alive',
+      'x-accel-buffering': 'no', // stop proxies from holding the stream back
+    });
+    const send = (e: StreamEvent) => reply.raw.write(`data: ${JSON.stringify(e)}\n\n`);
+    let closed = false;
+    reply.raw.on('close', () => { closed = true; });
+    await sleep(deps.profile.firstByteMs);
+    if (!body.success) {
+      send({ type: 'error', code: 'bad_request', message: 'Please type a question.' });
+    } else {
+      const gen = deps.model.answer(body.data.question);
+      if (!gen) {
+        send({ type: 'error', code: 'no_source', message: NO_SOURCE });
+      } else {
+        for (const source of gen.sources) send({ type: 'source', answerId: gen.answerId, source });
+        let text = '';
+        for await (const t of gen.tokens) {
+          if (closed) break; // the resident left: stop generating
+          text += t;
+          send({ type: 'token', text: t });
+        }
+        if (!closed) {
+          deps.answers.add({ answerId: gen.answerId, question: body.data.question, text, sourceIds: gen.sources.map((s) => s.id), at: new Date().toISOString() });
+          send({ type: 'done', answerId: gen.answerId });
+          req.log.info({ answerId: gen.answerId, sources: gen.sources.length }, 'streamed');
+        }
+      }
+    }
+    reply.raw.end();
   });
 }
