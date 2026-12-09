@@ -16,7 +16,8 @@ answer, let residents report a problem, and pass the accessibility checklist bef
 | `npm run check` | Unit tests and the type check |
 | `npm run task -- T-901` / `npm run scope` | Set the current task card / check the change stays inside it |
 
-Branches: `main` (the prototype), `s9/demo-0-start`, `s9/demo-1-streaming`, `s9/demo-2-live-region` (learners start
-here), `s9/sample-ai-draft`, `s9/solution` (tag `capstone-seed-s9`).
+Branches: `main` (the prototype), `origin/s9/demo-0-start`, `origin/s9/demo-1-streaming`, `origin/s9/demo-2-live-region` (learners start
+here), `origin/s9/sample-ai-draft`, `origin/s9/solution` (tag `capstone-seed-s9`).
+In a fresh clone they exist only under `origin/`, so type the prefix: `git switch -c mine origin/s9/solution`.
 
 No API keys and no network: the model is scripted, and the 3G profile is simulated on the server.

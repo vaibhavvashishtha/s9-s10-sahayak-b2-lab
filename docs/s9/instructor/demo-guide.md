@@ -1,7 +1,7 @@
 # Session 9 demo guide (instructor): Priya on streaming and latency
 
 Scope: streaming and latency only. Sources, reporting and the checklist are the learners' lab.
-Branches: `s9/demo-0-start` (the prototype) → `s9/demo-1-streaming` → `s9/demo-2-live-region`.
+Branches: `origin/s9/demo-0-start` (the prototype) → `origin/s9/demo-1-streaming` → `origin/s9/demo-2-live-region`.
 Two terminals: A runs the app, B runs commands. Browser at http://localhost:5173/?sr=1.
 
 Before class: close the AWS Access Details tab before you share your screen.
@@ -9,7 +9,7 @@ Before class: close the AWS Access Details tab before you share your screen.
 ## Move 1 · Measure the prototype (3 min)
 
 ```bash
-git switch s9/demo-0-start
+git switch -f -C live-s9 origin/s9/demo-0-start
 npm run latency
 ```
 
@@ -36,7 +36,7 @@ Events (sources first, then tokens, then done; stop if the client goes away) and
 with fetch and a stream reader. Write tests/s9/stream-route.test.ts first. Run npm run check and npm run scope.
 ```
 
-Fallback: `git switch s9/demo-1-streaming`.
+Fallback: `git switch -f -C live-s9 origin/s9/demo-1-streaming`.
 
 ## Move 3 · Measure again (2 min)
 
@@ -77,7 +77,7 @@ aria-busy while streaming, and add an Announcer: a visually hidden role=status r
 finished sentence, then "Answer complete. N sources listed below." Test the sentence splitting first.
 ```
 
-Fallback: `git switch s9/demo-2-live-region`. Reload with `?sr=1`: one line per sentence, then "Answer complete".
+Fallback: `git switch -f -C live-s9 origin/s9/demo-2-live-region`. Reload with `?sr=1`: one line per sentence, then "Answer complete".
 `npm run a11y -- --quiet` now shows `Automated rows: 1/6 pass`: A4 is the one.
 
 Bridge: "Streaming and announcements are done. Sources, reporting and the rest of the checklist are yours."

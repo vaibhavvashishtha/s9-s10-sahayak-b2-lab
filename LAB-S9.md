@@ -21,7 +21,7 @@ before-and-after numbers. Checkpoint: passes the accessibility checklist.
 
 ## Setup (5 min)
 
-You start from the streaming Priya built in the demo (`s9/demo-2-live-region`), not from the prototype on `main`.
+You start from the streaming Priya built in the demo (`origin/s9/demo-2-live-region`), not from the prototype on `main`.
 
 ```bash
 git clone https://github.com/vaibhavvashishtha/s9-ai-ux-lab.git
@@ -175,3 +175,6 @@ Write down the first place you got stuck, if any.
 | `npm run latency` says streaming is not implemented | You're on `main`. `git switch build/$(whoami)` |
 | You changed something in `tests/a11y/` | `git checkout -- tests/a11y`. Those are the gate |
 | `Model blocked by guardrail` | `npm run pin-sonnet`, then restart `claude` |
+| `No test files found` | You're in a subfolder. `cd` to the repo root and run `npm test` there; don't run `npx vitest` from `docs/` |
+| `tsx: not found` or `vitest: not found` | `npm ci` in the repo root, then try again |
+| `fatal: invalid reference: s9/...` | The course branches are under `origin/` in your clone: type `origin/s9/...`, not `s9/...` |
