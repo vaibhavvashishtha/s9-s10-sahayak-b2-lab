@@ -6,8 +6,8 @@ You need about 10 minutes. Everything runs in the lab's web desktop.
 
 ```bash
 # web desktop: Applications → Terminal Emulator
-git clone https://github.com/vaibhavvashishtha/s10-supervisor-agents-lab.git
-cd s10-supervisor-agents-lab
+git clone https://github.com/vaibhavvashishtha/s9-s10-sahayak-b2-lab.git
+cd s9-s10-sahayak-b2-lab
 git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
 npm ci

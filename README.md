@@ -1,5 +1,7 @@
 # s10-supervisor-agents-lab
 
+> **Batch 2:** this lab lives in the combined repo `s9-s10-sahayak-b2-lab` (Part A = `origin/s9/...`, Part B = `origin/s10/...`). Start with `LAB-B2.md`.
+
 Session 10 lab for the AI-Native Full-Stack Engineering course: **Supervisor agents, A2A and the Agent Factory**.
 It builds on Session 9's Sahayak, the State Pension Services citizen assistant (a fictional agency). Residents'
 "Report a problem" reports go to a **Triage Supervisor** agent that validates each report against the approved
