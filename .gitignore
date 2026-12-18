@@ -4,3 +4,5 @@ node_modules/
 .current-task
 .runs/
 dist/
+work/
+.a11y-results.json

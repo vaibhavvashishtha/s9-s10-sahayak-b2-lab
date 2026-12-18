@@ -18,8 +18,8 @@ Independent build 40 min: Part 4 a new agent from the factory 20 · Part 5 desig
 You start from what Priya built in the demo (`origin/s10/demo-2-handoff`), not from `main`.
 
 ```bash
-git clone https://github.com/vaibhavvashishtha/s10-supervisor-agents-lab.git
-cd s10-supervisor-agents-lab
+git clone https://github.com/vaibhavvashishtha/s9-s10-sahayak-b2-lab.git
+cd s9-s10-sahayak-b2-lab
 npm ci
 npm run pin-sonnet
 npm run doctor                     # ALL GOOD

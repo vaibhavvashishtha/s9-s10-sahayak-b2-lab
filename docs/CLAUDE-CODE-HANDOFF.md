@@ -18,8 +18,8 @@ to a new Claude Code session) and they can pick up the work without a meeting. S
 ## 2. Set up (once, about 10 minutes)
 
 ```bash
-git clone https://github.com/vaibhavvashishtha/s10-supervisor-agents-lab.git
-cd s10-supervisor-agents-lab
+git clone https://github.com/vaibhavvashishtha/s9-s10-sahayak-b2-lab.git
+cd s9-s10-sahayak-b2-lab
 git config --global user.name "Your Name"          # new VM only
 git config --global user.email "you@example.com"   # new VM only
 npm ci
