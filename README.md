@@ -1,5 +1,7 @@
 # s9-ai-ux-lab
 
+> **Batch 2:** this lab lives in the combined repo `s9-s10-sahayak-b2-lab` (Part A = `origin/s9/...`, Part B = `origin/s10/...`). Start with `LAB-B2.md`.
+
 Session 9 lab for the AI-Native Full-Stack Engineering course: **AI-Enabled User Experience** (Studio S5).
 Sahayak, a citizen assistant for State Pension Services (a fictional agency): stream answers, show a source for every
 answer, let residents report a problem, and pass the accessibility checklist before release. Capstone seed 2.
