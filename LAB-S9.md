@@ -24,8 +24,8 @@ before-and-after numbers. Checkpoint: passes the accessibility checklist.
 You start from the streaming Priya built in the demo (`origin/s9/demo-2-live-region`), not from the prototype on `main`.
 
 ```bash
-git clone https://github.com/vaibhavvashishtha/s9-ai-ux-lab.git
-cd s9-ai-ux-lab
+git clone https://github.com/vaibhavvashishtha/s9-s10-sahayak-b2-lab.git
+cd s9-s10-sahayak-b2-lab
 npm ci
 npm run pin-sonnet
 npm run doctor                  # ALL GOOD
